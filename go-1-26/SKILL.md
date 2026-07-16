@@ -1,6 +1,6 @@
 ---
 name: go-1-26
-description: Apply Go 1.26 language, moderniser, runtime, cryptography, testing, and compatibility guidance when a project targets Go 1.26 or later.
+description: Apply Go 1.26 language features, tooling, standard-library APIs, migrations, and behaviour changes. Load for Go work targeting 1.26 or later when the model's knowledge may predate the 2026-02-10 release.
 ---
 
 # Go 1.26

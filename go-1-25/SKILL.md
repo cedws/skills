@@ -1,6 +1,6 @@
 ---
 name: go-1-25
-description: Apply Go 1.25 language-neutral modernisation, tooling, runtime, library, testing, and compatibility guidance when a project targets Go 1.25 or later.
+description: Apply Go 1.25 language features, tooling, standard-library APIs, migrations, and behaviour changes. Load for Go work targeting 1.25 or later when the model's knowledge may predate the 2025-08-12 release.
 ---
 
 # Go 1.25

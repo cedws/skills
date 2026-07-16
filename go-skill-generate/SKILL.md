@@ -44,6 +44,14 @@ Leave out patch-release material, ordinary bug fixes, internal compiler or linke
 
 Create only `../go-1-N/SKILL.md` with `name` and `description` frontmatter.
 
+Normalise every generated description to this exact template, replacing `1.N` and `YYYY-MM-DD` with the discovered version and release date:
+
+```yaml
+description: Apply Go 1.N language features, tooling, standard-library APIs, migrations, and behaviour changes. Load for Go work targeting 1.N or later when the model's knowledge may predate the YYYY-MM-DD release.
+```
+
+Keep the description on one physical line. Do not add feature names, URLs, Markdown, release-note wording, or extra trigger fields to it.
+
 Write the body as operational guidance, not as a release-note summary:
 
 1. Gate every recommendation on a target Go version of at least 1.N.
@@ -55,7 +63,7 @@ Write the body as operational guidance, not as a release-note summary:
 7. Keep advice from earlier Go versions out of the skill unless it is necessary to explain what this release replaces.
 8. Keep the skill concise enough to load alongside other release skills.
 
-Use imperative wording. Describe both the capability and its activation context in `description`.
+Use imperative wording in the body.
 
 ## Register and validate
 

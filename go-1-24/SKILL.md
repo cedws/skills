@@ -1,6 +1,6 @@
 ---
 name: go-1-24
-description: Apply Go 1.24 generic-alias, module-tool, filesystem, cleanup, cryptography, testing, and compatibility guidance when a project targets Go 1.24 or later.
+description: Apply Go 1.24 language features, tooling, standard-library APIs, migrations, and behaviour changes. Load for Go work targeting 1.24 or later when the model's knowledge may predate the 2025-02-11 release.
 ---
 
 # Go 1.24

@@ -1,6 +1,6 @@
 ---
 name: go-1-23
-description: Apply Go 1.23 iterator, tooling, timer, library, diagnostics, and platform guidance when a project targets Go 1.23 or later.
+description: Apply Go 1.23 language features, tooling, standard-library APIs, migrations, and behaviour changes. Load for Go work targeting 1.23 or later when the model's knowledge may predate the 2024-08-13 release.
 ---
 
 # Go 1.23
