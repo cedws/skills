@@ -58,7 +58,9 @@ func readFile(path string) (Document, error) {
 		document.Records = append(document.Records, record)
 		return nil
 	}
-	err := decode(path, decodeFn)
+	if err := decode(path, decodeFn); err != nil {
+		return Document{}, err
+	}
 
 	if document.ID == "" {
 		document.ID = fallbackID(path)
@@ -66,8 +68,20 @@ func readFile(path string) (Document, error) {
 
 	document.Title = titleFrom(document.Records)
 
-	return document, err
+	return document, nil
 }
+```
+
+### Handle errors immediately
+
+Handle an error immediately after the operation that produced it, preferably with `if err := operation(); err != nil`. Do not keep an `err` variable alive while later work runs and then return it at the end of the function. A plain `err :=` binding is acceptable when the producing operation is the final operation and the error is returned immediately afterwards.
+
+```go
+if err := writeDocument(document); err != nil {
+	return err
+}
+recordDocumentWritten(document)
+return nil
 ```
 
 ### Use slices helpers for membership
@@ -136,4 +150,15 @@ Use concatenation when directly joining string variables. Prefer `fmt.Sprintf` w
 
 ```go
 message := fmt.Sprintf("%s abc %s", left, right)
+```
+
+### Prefer stream processing
+
+Prefer APIs that consume an `io.Reader` or produce output through an `io.Writer`. Process data incrementally instead of buffering an entire input or output solely to pass it to another API. Buffer only when the operation genuinely requires the complete value in memory.
+
+```go
+var payload Payload
+if err := json.NewDecoder(request.Body).Decode(&payload); err != nil {
+	return err
+}
 ```
