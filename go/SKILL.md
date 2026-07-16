@@ -17,6 +17,8 @@ Determine the model's knowledge cutoff. Compare the target Go version and the cu
 
 | Go version | Release date | Skill |
 | --- | --- | --- |
+| 1.21 | 2023-08-08 | `go-1-21` |
+| 1.22 | 2024-02-06 | `go-1-22` |
 | 1.23 | 2024-08-13 | `go-1-23` |
 | 1.24 | 2025-02-11 | `go-1-24` |
 | 1.25 | 2025-08-12 | `go-1-25` |
