@@ -23,3 +23,115 @@ Determine the model's knowledge cutoff. Compare the target Go version and the cu
 | 1.26 | 2026-02-10 | `go-1-26` |
 
 Resolve each skill as `../<skill>/SKILL.md` relative to this file. Read its complete instructions before continuing.
+
+## Coding style
+
+### Name non-trivial function literals
+
+When a function literal passed as an argument contains multiple statements or branches, assign it to a descriptively named local variable before the call. Keep only short, obvious callbacks inline.
+
+```go
+walkFn := func(path string, entry fs.DirEntry, err error) error {
+	if err != nil {
+		return err
+	}
+	if entry.IsDir() {
+		return nil
+	}
+	return visit(path)
+}
+
+return filepath.WalkDir(root, walkFn)
+```
+
+### Let code breathe
+
+Use blank lines to separate distinct phases of a function, such as initialisation, local helper definitions, the main operation, fallback handling, derived values, and the return. Keep tightly related statements together; do not compress an entire multi-phase function into one uninterrupted block.
+
+```go
+func readFile(path string) (Document, error) {
+	document := Document{Source: path}
+
+	decodeFn := func(record Record) error {
+		document.Records = append(document.Records, record)
+		return nil
+	}
+	err := decode(path, decodeFn)
+
+	if document.ID == "" {
+		document.ID = fallbackID(path)
+	}
+
+	document.Title = titleFrom(document.Records)
+
+	return document, err
+}
+```
+
+### Use slices helpers for membership
+
+For Go 1.21 or later, use `slices.Contains` instead of manually ranging over a slice solely to test whether it contains a comparable value. Use `slices.ContainsFunc` when membership requires a predicate.
+
+```go
+if slices.Contains(formats, format) {
+	return formatDocument(format)
+}
+```
+
+### Collapse repeated parameter types
+
+When adjacent function parameters have the same type, write the type once after the final name. Apply the same style to function declarations, methods, and function literals.
+
+```go
+func join(left, right string) string {
+	return left + right
+}
+```
+
+### Keep struct literals consistently shaped
+
+Write a struct literal either entirely on one line or across multiple lines with exactly one field assignment per line. Never put multiple field assignments on the same line inside a multi-line struct literal.
+
+```go
+point := Point{X: 1, Y: 2}
+
+point := Point{
+	X: 1,
+	Y: 2,
+}
+```
+
+### Extract dense iteration bodies
+
+Keep iteration loops focused on control flow. When each iteration scans, converts, and enriches a value, extract that work into a helper named for the result.
+
+```go
+for rows.Next() {
+	conversation, err := scanConversation(rows, source)
+	if err != nil {
+		return nil, err
+	}
+	conversations = append(conversations, conversation)
+}
+return conversations, rows.Err()
+```
+
+### Pass contexts explicitly
+
+Never store a `context.Context` in a struct. Pass it explicitly as the first parameter to every operation that needs it, usually named `ctx`.
+
+```go
+type Worker struct{}
+
+func (worker *Worker) Run(ctx context.Context) error {
+	return process(ctx)
+}
+```
+
+### Prefer formatting around literal text
+
+Use concatenation when directly joining string variables. Prefer `fmt.Sprintf` when combining values with fixed text instead of alternating between variables, literals, and `+` operators.
+
+```go
+message := fmt.Sprintf("%s abc %s", left, right)
+```
