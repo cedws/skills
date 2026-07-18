@@ -5,42 +5,42 @@ description: Apply Go 1.21 language features, tooling, standard-library APIs, mi
 
 # Go 1.21
 
-Apply this guidance only when the project's target Go version is at least 1.21.
+This overview applies when the project's target Go version is at least 1.21.
 
 ## Language
 
-- Use the built-in `min` and `max` functions instead of hand-written comparisons when selecting an extremum from a fixed set of ordered values.
-- Use `clear` to empty a map or zero every element of a slice instead of writing deletion or zeroing loops.
-- Rely on improved type inference for generic function arguments, assignment of generic functions, and interface method matching. Omit explicit type arguments when the compiler can infer them clearly.
-- Do not use `panic(nil)` to represent a nil-valued panic. It now produces `*runtime.PanicNilError`, ensuring that a directly deferred `recover` returns a non-nil value. Use `GODEBUG=panicnil=1` only as temporary compatibility support.
+- The built-in `min` and `max` functions select an extremum from a fixed set of ordered values without hand-written comparisons.
+- `clear` can empty a map or zero every element of a slice without deletion or zeroing loops.
+- Type inference covers more generic function arguments, generic function assignments, and interface method matching, reducing the need for explicit type arguments.
+- `panic(nil)` now produces `*runtime.PanicNilError`, ensuring that a directly deferred `recover` returns a non-nil value. `GODEBUG=panicnil=1` provides temporary compatibility with the older behaviour.
 
 ## Toolchains and builds
 
-- Treat the `go` directive in `go.mod` or `go.work` as a strict minimum version. Use the `toolchain` directive only to suggest a newer toolchain without raising the language and module-semantics minimum.
-- Allow automatic toolchain selection when a module requires a newer Go release, subject to the project's download and reproducibility policy.
-- Use the latest secure toolchain with an older `go` directive when compatibility with that language version is required; Go 1.21 selects version-sensitive `GODEBUG` defaults from the directive.
-- Place a representative production CPU profile at `default.pgo` in a main package to enable profile-guided optimisation automatically. Use `-pgo` when the profile location or opt-out must be explicit.
-- Use `go test -fullpath` when diagnostics must identify source files unambiguously. Use a directory with `go test -o` when compiling several test binaries.
+- The `go` directive in `go.mod` or `go.work` is a strict minimum version, while the `toolchain` directive can suggest a newer toolchain without raising the language and module-semantics minimum.
+- Automatic toolchain selection can find or download a newer Go release when a module requires it.
+- Version-sensitive `GODEBUG` defaults follow the `go` directive, allowing a newer toolchain to preserve older language-version behaviour.
+- A representative production CPU profile named `default.pgo` in a main package enables profile-guided optimisation automatically; `-pgo` controls an explicit profile location or opt-out.
+- `go test -fullpath` emits unambiguous source paths, and a directory argument to `go test -o` supports several test binaries.
 
 ## Generic collection and logging APIs
 
-- Prefer the generic `slices` and `maps` packages over local implementations of common collection operations.
-- Use `cmp.Compare`, `cmp.Less`, and `cmp.Ordered` when implementing ordered generic algorithms or supplying comparators to `slices` helpers.
-- Use `log/slog` for structured, levelled logging. Pass stable keys and values or `slog.Attr` values rather than formatting data into an opaque message.
-- Validate custom `slog.Handler` implementations with `testing/slogtest`.
+- The generic `slices` and `maps` packages provide common collection operations that previously required local implementations.
+- `cmp.Compare`, `cmp.Less`, and `cmp.Ordered` support ordered generic algorithms and comparators for `slices` helpers.
+- `log/slog` provides structured, levelled logging with keys and values or `slog.Attr` values.
+- `testing/slogtest` validates custom `slog.Handler` implementations.
 
 ## Standard library
 
-- Use `context.WithoutCancel` only when work must deliberately outlive cancellation of its parent while retaining its values. Use `WithDeadlineCause`, `WithTimeoutCause`, and `Cause` when callers need the reason a deadline expired, and use `AfterFunc` for cancellation-triggered work.
-- Return or wrap `errors.ErrUnsupported` for unsupported operations so callers can use `errors.Is` portably.
-- Replace manual `sync.Once` wrappers that cache function results with `sync.OnceFunc`, `sync.OnceValue`, or `sync.OnceValues`.
-- Replace deprecated `reflect.SliceHeader` and `reflect.StringHeader` conversions with `unsafe.Slice`, `unsafe.SliceData`, `unsafe.String`, or `unsafe.StringData`.
-- Replace deprecated low-level `crypto/elliptic` curve operations with `crypto/ecdh` for ECDH. Use an appropriate maintained implementation for lower-level curve arithmetic.
-- Use `runtime.Pinner` only when non-Go code must retain references to explicitly pinned Go memory; always unpin it when the foreign use ends.
-- Use `testing.Testing` when runtime code must distinguish a `go test` binary without relying on command-line details.
+- `context.WithoutCancel` allows work to outlive parent cancellation while retaining values. `WithDeadlineCause`, `WithTimeoutCause`, and `Cause` preserve deadline reasons, while `AfterFunc` registers cancellation-triggered work.
+- `errors.ErrUnsupported` gives unsupported operations a portable identity through `errors.Is`.
+- `sync.OnceFunc`, `sync.OnceValue`, and `sync.OnceValues` cover common function and result-caching forms of `sync.Once`.
+- `reflect.SliceHeader` and `reflect.StringHeader` are deprecated; `unsafe.Slice`, `unsafe.SliceData`, `unsafe.String`, and `unsafe.StringData` are their safer replacements.
+- Low-level `crypto/elliptic` curve operations are deprecated. `crypto/ecdh` covers ECDH, while lower-level curve arithmetic requires a maintained implementation.
+- `runtime.Pinner` allows non-Go code to retain references to explicitly pinned Go memory until it is unpinned.
+- `testing.Testing` reports whether the running program is a `go test` binary.
 
 ## Experimental and compatibility features
 
-- Enable the per-iteration loop-variable preview only for migration testing; the Go 1.21 language still uses one variable per loop by default.
-- Build with `GOEXPERIMENT=cgocheck2` for the thorough cgo pointer checker. Do not use the removed runtime setting `GODEBUG=cgocheck=2`.
-- Require macOS 10.15 or later and Windows 10 or Windows Server 2016 or later.
+- The per-iteration loop-variable behaviour is a preview in Go 1.21; the language still uses one variable per loop by default.
+- `GOEXPERIMENT=cgocheck2` provides the thorough cgo pointer checker, replacing the removed runtime setting `GODEBUG=cgocheck=2`.
+- Supported systems start at macOS 10.15, Windows 10, and Windows Server 2016.

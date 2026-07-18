@@ -5,12 +5,12 @@ description: Apply Go 1.22 language features, tooling, standard-library APIs, mi
 
 # Go 1.22
 
-Apply this guidance only when the project's target Go version is at least 1.22.
+This overview applies when the project's target Go version is at least 1.22.
 
 ## Language
 
-- Rely on loop variables declared by a `for` loop being distinct for every iteration. Remove defensive shadow assignments added solely to prevent closures or goroutines from observing a later iteration's value.
-- Range directly over an integer when iterating from zero to one less than a bound.
+- Loop variables declared by a `for` loop are distinct for every iteration, making defensive shadow assignments for closures and goroutines unnecessary.
+- Integer ranges iterate from zero to one less than a bound.
 
 ```go
 for index := range count {
@@ -18,25 +18,25 @@ for index := range count {
 }
 ```
 
-- Enable `GOEXPERIMENT=rangefunc` only to evaluate the preview of range-over-function iterators. Do not expose it as a stable language requirement in Go 1.22 libraries.
+- `GOEXPERIMENT=rangefunc` enables a preview of range-over-function iterators; it is not a stable Go 1.22 language feature.
 
 ## Tools and workspaces
 
-- Use `go work vendor` when a multi-module workspace needs a shared vendor directory. Do not treat that directory as both workspace and single-module vendoring state.
-- Keep dependency changes inside modules; `go get` no longer works in legacy `GOPATH` mode.
-- Expect `go test -cover` to report zero coverage for packages containing executable code but no tests.
-- Run `go vet` to detect ineffective `append` calls, prematurely evaluated `time.Since` calls in `defer`, and malformed alternating key-value arguments to `log/slog`.
-- Use the refreshed execution tracer for streamable traces, complete system-call durations, and correlation with operating-system clocks. Use `GOEXPERIMENT=noexectracer2` only to isolate a tracer regression.
+- `go work vendor` creates a shared vendor directory for a multi-module workspace; that directory cannot simultaneously represent single-module vendoring state.
+- `go get` no longer works in legacy `GOPATH` mode, so dependency changes occur inside modules.
+- `go test -cover` reports zero coverage for packages containing executable code but no tests.
+- `go vet` detects ineffective `append` calls, prematurely evaluated `time.Since` calls in `defer`, and malformed alternating key-value arguments to `log/slog`.
+- The refreshed execution tracer supports streamable traces, complete system-call durations, and correlation with operating-system clocks. `GOEXPERIMENT=noexectracer2` restores the older tracer temporarily.
 
 ## Randomness and versions
 
-- Prefer `math/rand/v2` for new non-cryptographic random-number code. Use `IntN`, `UintN`, or generic `N` rather than the older `Intn`-style names, and choose `rand.New(rand.NewPCG(...))` or `rand.New(rand.NewChaCha8(...))` when local deterministic state is required.
-- Use `crypto/rand.Read` for random bytes that protect secrets; do not replace it with `math/rand/v2`.
-- Use `go/version` to validate and compare Go version strings instead of ad hoc lexical or numeric parsing.
+- `math/rand/v2` is the modern non-cryptographic random-number API, with `IntN`, `UintN`, generic `N`, and the PCG and ChaCha8 sources for local state.
+- `crypto/rand.Read` remains the API for random bytes that protect secrets; `math/rand/v2` is not a substitute.
+- `go/version` validates and compares Go version strings without ad hoc parsing.
 
 ## HTTP routing and filesystems
 
-- Prefer `http.ServeMux` method and wildcard patterns for straightforward routing. Read wildcard values with `Request.PathValue`.
+- `http.ServeMux` patterns can include HTTP methods and wildcards, with wildcard values available through `Request.PathValue`.
 
 ```go
 mux.HandleFunc("GET /items/{id}", func(writer http.ResponseWriter, request *http.Request) {
@@ -45,20 +45,20 @@ mux.HandleFunc("GET /items/{id}", func(writer http.ResponseWriter, request *http
 })
 ```
 
-- Check existing patterns for braces, escaped paths, and conflicts before adopting the new routing semantics. Use `GODEBUG=httpmuxgo121=1` only as temporary migration support.
-- Use `http.ServeFileFS`, `http.FileServerFS`, and `http.NewFileTransportFS` when content comes from an `fs.FS`.
-- Use `archive/tar.Writer.AddFS` and `archive/zip.Writer.AddFS` instead of manually walking an `fs.FS` to populate an archive.
+- Braces, escaped paths, and conflicting patterns can behave differently under the new routing semantics; `GODEBUG=httpmuxgo121=1` temporarily restores the old behaviour.
+- `http.ServeFileFS`, `http.FileServerFS`, and `http.NewFileTransportFS` serve content from an `fs.FS`.
+- `archive/tar.Writer.AddFS` and `archive/zip.Writer.AddFS` add an `fs.FS` without a manual walk.
 
 ## Standard library and runtime
 
-- Use `cmp.Or` to select the first non-zero value in an ordered fallback sequence.
-- Use `slices.Concat` to concatenate multiple slices. Account for `Delete`, `DeleteFunc`, `Compact`, `CompactFunc`, and `Replace` now zeroing obsolete elements, which avoids retaining references beyond the new length.
-- Replace `reflect.TypeOf((*T)(nil)).Elem()` with `reflect.TypeFor[T]()` and replace deprecated `reflect.PtrTo` with `reflect.PointerTo`.
-- Replace the deprecated `/gc/pauses:seconds` runtime metric with `/sched/pauses/total/gc:seconds`; use the new stopping and total pause histograms when distinguishing stop coordination from the complete pause.
-- Prepare `go/types` consumers for alias nodes by testing with `GODEBUG=gotypesalias=1`. Handle aliases explicitly rather than assuming every named-looking type is a `*types.Named`.
+- `cmp.Or` selects the first non-zero value in an ordered fallback sequence.
+- `slices.Concat` concatenates multiple slices. `Delete`, `DeleteFunc`, `Compact`, `CompactFunc`, and `Replace` now zero obsolete elements.
+- `reflect.TypeFor[T]()` replaces the `reflect.TypeOf((*T)(nil)).Elem()` idiom, and `reflect.PointerTo` replaces deprecated `reflect.PtrTo`.
+- `/sched/pauses/total/gc:seconds` replaces the deprecated `/gc/pauses:seconds` metric, with additional histograms separating stop coordination from complete pauses.
+- `go/types` can expose alias nodes under `GODEBUG=gotypesalias=1`, so named-looking types are not necessarily `*types.Named`.
 
 ## Security and compatibility
 
-- Expect TLS servers with no explicit minimum to require TLS 1.2 and pre-TLS 1.3 defaults to exclude non-ECDHE cipher suites. Configure explicit legacy policy only when interoperability requires it; use `tls10server=1` or `tlsrsakex=1` only as temporary migration support.
-- Use `CertPool.AddCertWithConstraint` when a custom trust root requires additional chain-building checks.
-- Expect `slices.Insert` to panic for every out-of-range insertion index, including when no values are inserted.
+- TLS servers with no explicit minimum require TLS 1.2, and pre-TLS 1.3 defaults exclude non-ECDHE cipher suites. `tls10server=1` and `tlsrsakex=1` provide temporary legacy compatibility.
+- `CertPool.AddCertWithConstraint` associates additional chain-building checks with a custom trust root.
+- `slices.Insert` panics for every out-of-range insertion index, including when no values are inserted.

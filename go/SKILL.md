@@ -1,6 +1,6 @@
 ---
 name: go
-description: Write, review, refactor, and test modern Go while loading release-specific guidance newer than the model's knowledge cutoff. Use for any task involving Go source, modules, tooling, APIs, concurrency, tests, or Go code review.
+description: Write, review, refactor, and test modern Go while loading release-specific guidance newer than the model's knowledge cutoff. Use for any task involving Go source.
 ---
 
 # Go

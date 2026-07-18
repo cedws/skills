@@ -52,18 +52,18 @@ description: Apply Go 1.N language features, tooling, standard-library APIs, mig
 
 Keep the description on one physical line. Do not add feature names, URLs, Markdown, release-note wording, or extra trigger fields to it.
 
-Write the body as operational guidance, not as a release-note summary:
+Write the body as a concise factual overview of the release's developer-facing changes:
 
-1. Gate every recommendation on a target Go version of at least 1.N.
-2. Explain when each important feature or API is preferable.
-3. Pair deprecated or superseded patterns with their modern replacement and the reason to migrate.
+1. State that the overview applies to target Go versions of at least 1.N.
+2. Explain what each important feature or API does and the situations it supports without directing the agent to adopt it.
+3. Pair deprecated or superseded patterns with their modern replacement and explain the difference factually.
 4. Cover language, tools, standard library, testing, compatibility, and experimental features only when the release notes contain relevant material.
 5. Include compact Go examples only when they clarify correct usage.
 6. Do not invent recommendations, APIs, guarantees, or migration rules not supported by the release notes.
 7. Keep advice from earlier Go versions out of the skill unless it is necessary to explain what this release replaces.
 8. Keep the skill concise enough to load alongside other release skills.
 
-Use imperative wording in the body.
+Use descriptive, non-imperative wording in the generated body. Prefer forms such as “`clear` can empty a map” or “`slices.Concat` concatenates slices”. Avoid directive openings such as “Use”, “Do”, “Prefer”, “Replace”, “Run”, “Enable”, or “Require”.
 
 ## Register and validate
 
