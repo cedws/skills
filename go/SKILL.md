@@ -24,8 +24,6 @@ Determine the model's knowledge cutoff. Compare the target Go version and the cu
 | 1.25 | 2025-08-12 | `go-1-25` |
 | 1.26 | 2026-02-10 | `go-1-26` |
 
-Resolve each skill as `../<skill>/SKILL.md` relative to this file. Read its complete instructions before continuing.
-
 ## Coding style
 
 ### Name non-trivial function literals
