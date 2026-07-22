@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terraform"
+  short_description: "Write and modernise Terraform configuration"
+  default_prompt: "Use $terraform to write, review, modernise, or test this Terraform configuration."

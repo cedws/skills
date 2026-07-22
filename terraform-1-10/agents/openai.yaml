@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terraform 1.10"
+  short_description: "Apply Terraform 1.10 release guidance"
+  default_prompt: "Use $terraform-1-10 to apply release capabilities and migration guidance."

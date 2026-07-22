@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Terraform Skills"
+  short_description: "Generate Terraform release skills"
+  default_prompt: "Use $terraform-skill-generate to add skills for newly stable Terraform minor releases."
