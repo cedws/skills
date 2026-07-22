@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate GoReleaser Skills"
+  short_description: "Generate GoReleaser release guidance"
+  default_prompt: "Use $goreleaser-skill-generate to add missing release skills."

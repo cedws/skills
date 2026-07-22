@@ -1,0 +1,4 @@
+interface:
+  display_name: "GoReleaser 2.10"
+  short_description: "Apply GoReleaser 2.10 release guidance"
+  default_prompt: "Use $goreleaser-2-10 to apply GoReleaser 2.10 release guidance."

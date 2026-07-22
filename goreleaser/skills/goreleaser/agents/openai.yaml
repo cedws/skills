@@ -1,0 +1,4 @@
+interface:
+  display_name: "GoReleaser"
+  short_description: "Build and maintain GoReleaser workflows"
+  default_prompt: "Use $goreleaser to configure and verify this release workflow."
