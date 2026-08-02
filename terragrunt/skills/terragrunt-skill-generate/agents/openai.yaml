@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Terragrunt Skills"
+  short_description: "Generate Terragrunt release guidance"
+  default_prompt: "Use $terragrunt-skill-generate to add missing Terragrunt release skills."

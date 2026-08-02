@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terragrunt 0.91"
+  short_description: "Apply Terragrunt 0.91 release guidance"
+  default_prompt: "Use $terragrunt-0-91 to apply Terragrunt 0.91 release guidance."

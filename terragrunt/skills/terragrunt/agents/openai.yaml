@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terragrunt"
+  short_description: "Build and maintain Terragrunt workflows"
+  default_prompt: "Use $terragrunt to configure and verify this Terragrunt workflow."
