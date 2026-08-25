@@ -23,6 +23,7 @@ Determine the model's knowledge cutoff. Compare the target Go version and the cu
 | 1.24 | 2025-02-11 | `go-1-24` |
 | 1.25 | 2025-08-12 | `go-1-25` |
 | 1.26 | 2026-02-10 | `go-1-26` |
+| 1.27 | 2026-08-19 | `go-1-27` |
 
 ## Coding style
 
